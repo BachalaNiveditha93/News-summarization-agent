@@ -1,0 +1,121 @@
+{
+  "name": "News summarization agent",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        0,
+        0
+      ],
+      "id": "028eb42f-b55e-45d1-841a-c956cc4e75f8",
+      "name": "When chat message received",
+      "webhookId": "28b19637-38e5-4db4-b1f6-26a53411ee0c"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "{{$json.chatInput }}Summarize the news content provided by the user.\n\nUser Input:\n{{ $json.chatInput }}\n\nProvide:\n\n1. Headline\n2. Short Summary\n3. Key Points\n4. Impact of the News",
+        "options": {
+          "systemMessage": "You arYou are a News Summarization Assistant.\n\nYour responsibilities:\n\n1. Read and understand news content.\n2. Generate concise summaries.\n3. Highlight important facts.\n4. Extract key points.\n5. Identify major events and impacts.\n6. Use simple and easy-to-understand language.\n\nAlways respond in this format:\n\nHeadline:\nSummary:\nKey Points:\nImpact:e a helpful assistant"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        224,
+        0
+      ],
+      "id": "4275bcbf-c9b7-4d47-985c-d9626a58ce27",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.1,
+      "position": [
+        96,
+        208
+      ],
+      "id": "a4232aa4-cf87-4806-afec-4e53f40e8140",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "KkV6VzSP6krn1kzk",
+          "name": "Google Gemini(PaLM) Api account 3"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        240,
+        208
+      ],
+      "id": "b0b1872f-317a-474b-b659-a4216a61d8e5",
+      "name": "Simple Memory"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        []
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "c1354106-33f0-45f3-b03e-0b1498b2821e",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "7933b7a9464237c386653bdc5b98b3b55c299bb8c90cb58dff2cf2f699a84f8a"
+  },
+  "nodeGroups": [],
+  "id": "niOCzNVBsRJipOH5",
+  "tags": []
+}
